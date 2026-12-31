@@ -27,6 +27,15 @@ Este repositório contém o mod **`GTA6_ptPT.dll`**, que permite jogar **GTA VI 
    *(Se a pasta `mods\` ou `GTA6_ptPT\` ainda não existir, basta criá-la.)*
 3. **Abre o Tequila Launcher**, vai ao separador **Mods**, confirma que **`GTA6_ptPT.dll`** está ligado e inicia o jogo normalmente.
 
+### Versões compatíveis do `override_id.tsv` (com ou sem marcas reais)
+
+A `GTA6_ptPT.dll` funciona exatamente da mesma forma com qualquer uma das duas versões do ficheiro `override_id.tsv`:
+
+- **Sem alterações de marcas:** mantém os nomes fictícios originais do jogo (*Snapmatic, Sprunk, Pegassi, Vapid, Declasse, FIB…*).
+- **Com marcas reais:** substitui marcas e modelos fictícios por nomes reais (*Snapmatic → Instagram, Sprunk → Sprite, Pegassi → Lamborghini, Vapid → Ford, FIB → FBI…*).
+
+Para alternar entre uma versão e outra, basta substituir o ficheiro `tequila-win64\mods\GTA6_ptPT\override_id.tsv` — não é preciso alterar a DLL.
+
 ### Como confirmar que funcionou
 Ao abrir o jogo, é criado automaticamente o ficheiro `mods\GTA6_ptPT\GTA6_ptPT.log` com a contagem de textos carregados e a confirmação de que os hooks ficaram ativos.
 
