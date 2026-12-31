@@ -59,6 +59,7 @@ x86_64-w64-mingw32-gcc -O2 -shared -s -Wall -Wextra src/GTA6_ptPT.c -o GTA6_ptPT
 ```
 
 ## Créditos
-- Tradução pt-PT: comunidade (ficheiro `override_id.tsv`)
-- Referência de formato TSV e hashes: [LeonidaID](https://github.com/heryandp/leonida-id-recomp-public) (hax0rnesia)
-- Runtime PC: [Tequila](https://github.com/recompdev/tequila)
+- **Tradução pt-PT original (`override_id.tsv`, versões com e sem marcas):** **`hfml85`** (Reddit — trabalho original da tradução pt-PT para PS5).
+- **Referência de formato TSV e hashes:** [LeonidaID](https://github.com/heryandp/leonida-id-recomp-public) (hax0rnesia).
+- **Runtime PC:** [Tequila](https://github.com/recompdev/tequila).
+- **Carregador DLL para PC (`GTA6_ptPT.dll`) e revisão pontual pt-PT:** este repositório (`Xb4con1/GTA6-ptPT-Tequila`), com correções pontuais de expressões pt-PT (ex.: *Habitante(s)*, *Ginásio*, *Bilhar*, *Arcada*, *Gelado(s)*, *peões*, *autocarro*, *câmara(s)*, *camião*, *casa de banho*, *pessoal*, *guita*, *volta*, *ahaha*, *fixe*).
