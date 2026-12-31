@@ -1,52 +1,55 @@
-# GTA6_ptPT — Tradução em Português de Portugal (pt-PT) para Tequila
+# GTA VI em Português de Portugal (pt-PT) para Tequila
 
-Mod leve em DLL (Windows x64) que aplica a tradução **pt-PT** do GTA VI (`1.0.2.1`) **em memória**, compatível com **Tequila** (modos **Native** e **Classic**), sem modificar os ficheiros `.rpf` do jogo nem os saves.
+Este repositório contém o mod **`GTA6_ptPT.dll`**, que permite jogar **GTA VI (`1.0.2.1`) no PC através do Tequila** (modos **Native** e **Classic**) em **português de Portugal**, sem alterar os ficheiros originais do jogo (`.rpf`) nem os saves.
 
-## Como funciona
+> **Nota:** Este mod aplica a tradução em memória a partir do ficheiro `override_id.tsv` (fornecido à parte pelo pacote de tradução pt-PT; não está incluído neste repositório).
 
-- Carrega diretamente o ficheiro `override_id.tsv` (`0xHASH<TAB>texto`) para uma tabela de hash em memória (`VirtualAlloc`), mantendo o formato exato dos hashes JOAAT da versão `1.0.2.1`.
-- Interceta em memória apenas as duas funções de resolução de texto:
-  - `GetTextByHash` (`RVA 0x0375D280`)
-  - `FindTextEntryLocked` (`RVA 0x00C3F5D0`)
-- Deixa `FindTextEntry` (`0x037580D0`) intacto e não interfere com a tecla `F9` nem com outros mods (como o VISE).
-- Sem dependências externas além das DLLs padrão do Windows (`KERNEL32.dll` e CRT).
+---
 
-## Estrutura de instalação no Tequila
+## Download
 
-> Nota: O ficheiro `override_id.tsv` (do pacote de tradução pt-PT) é fornecido à parte pelo utilizador e não está incluído neste repositório.
+- **Descarregar diretamente a DLL:** [GTA6_ptPT.dll (última versão)](https://github.com/Xb4con1/GTA6-ptPT-Tequila/releases/latest/download/GTA6_ptPT.dll)
+- **Página de Releases:** [Ver todas as versões](https://github.com/Xb4con1/GTA6-ptPT-Tequila/releases/latest)
 
-Coloca os ficheiros na pasta `mods\` do teu Tequila:
+---
 
-```text
-tequila-win64\
-└── mods\
-    ├── GTA6_ptPT.dll
-    └── GTA6_ptPT\
-        └── override_id.tsv
-```
+## Como instalar (3 passos simples)
 
-Ou importa um `.zip` com essa estrutura no gestor de **Mods** do Tequila Launcher (**Add files…** / arrastar o ficheiro).
+1. **Descarrega** o ficheiro [`GTA6_ptPT.dll`](https://github.com/Xb4con1/GTA6-ptPT-Tequila/releases/latest/download/GTA6_ptPT.dll) e garante que tens o ficheiro `override_id.tsv` da tradução pt-PT.
+2. **Coloca os ficheiros** dentro da pasta `mods\` do teu Tequila:
+   ```text
+   tequila-win64\
+   └── mods\
+       ├── GTA6_ptPT.dll
+       └── GTA6_ptPT\
+           └── override_id.tsv
+   ```
+   *(Se a pasta `mods\` ou `GTA6_ptPT\` ainda não existir, basta criá-la.)*
+3. **Abre o Tequila Launcher**, vai ao separador **Mods**, confirma que **`GTA6_ptPT.dll`** está ligado e inicia o jogo normalmente.
 
-### Como confirmar que está ativo
+### Como confirmar que funcionou
+Ao abrir o jogo, é criado automaticamente o ficheiro `mods\GTA6_ptPT\GTA6_ptPT.log` com a contagem de textos carregados e a confirmação de que os hooks ficaram ativos.
 
-Ao iniciar o jogo, é criado automaticamente o ficheiro `mods\GTA6_ptPT\GTA6_ptPT.log` com a contagem de entradas TSV carregadas e a confirmação da instalação dos hooks.
+### Como desativar
+No **Tequila Launcher → Mods**, desliga o interruptor de **`GTA6_ptPT.dll`** (ou apaga o ficheiro da pasta `mods\`). Os ficheiros originais do jogo nunca são tocados.
 
-## Compilar a partir do código-fonte
+---
+
+## Para programadores (compilar a partir do código-fonte)
+
+A DLL é escrita em C (`src/GTA6_ptPT.c`), não tem dependências externas além das bibliotecas padrão do Windows e interceta apenas `GetTextByHash` (`0x0375D280`) e `FindTextEntryLocked` (`0x00C3F5D0`), mantendo `0x037580D0` e a tecla `F9` livres para outros mods (como o VISE).
 
 ### Com Zig (Windows x64)
-
 ```powershell
 zig cc -target x86_64-windows-gnu -O2 -shared -s -Wall -Wextra src/GTA6_ptPT.c -o GTA6_ptPT.dll -lkernel32
 ```
 
 ### Com MinGW-w64 (GCC)
-
 ```powershell
 x86_64-w64-mingw32-gcc -O2 -shared -s -Wall -Wextra src/GTA6_ptPT.c -o GTA6_ptPT.dll -lkernel32
 ```
 
 ## Créditos
-
 - Tradução pt-PT: comunidade (ficheiro `override_id.tsv`)
-- Referência de hashes/formato TSV: projeto [LeonidaID](https://github.com/heryandp/leonida-id-recomp-public) (hax0rnesia)
+- Referência de formato TSV e hashes: [LeonidaID](https://github.com/heryandp/leonida-id-recomp-public) (hax0rnesia)
 - Runtime PC: [Tequila](https://github.com/recompdev/tequila)
